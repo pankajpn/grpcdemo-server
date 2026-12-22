@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.grpcdemo";
+option java_outer_classname = "StockProto";
+
+service StockService {
+  rpc GetStock (StockRequest) returns (StockResponse);
+}
+
+service StockStreamService {
+  rpc StreamStocks (StockRequest) returns (stream Stock);
+}
+
+message StockRequest {
+  string stockSymbol = 1;
+}
+
+message StockResponse {
+	repeated Stock stocks = 1;
+}
+
+message Stock {
+  string stockSymbol = 1;
+  double stockPrice = 2;
+}
